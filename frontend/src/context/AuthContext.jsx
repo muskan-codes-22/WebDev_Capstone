@@ -9,6 +9,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(() => localStorage.getItem(TOKEN_KEY));
   const [loading, setLoading] = useState(true);
+  const [isNewSignup, setIsNewSignup] = useState(false);
 
   // Whenever the app loads with a saved token, verify it with /api/auth/me
   useEffect(() => {
@@ -43,18 +44,21 @@ export function AuthProvider({ children }) {
 
   const register = async (formData) => {
     const response = await api.post("/auth/register", formData);
+    setIsNewSignup(true);
     saveSession(response.data.token, response.data.user);
     return response.data.user;
   };
 
   const login = async (formData) => {
     const response = await api.post("/auth/login", formData);
+    setIsNewSignup(false);
     saveSession(response.data.token, response.data.user);
     return response.data.user;
   };
 
   // Used after GitHub OAuth redirects back with ?token=...
   const completeOAuthLogin = async (oauthToken) => {
+    setIsNewSignup(false);
     localStorage.setItem(TOKEN_KEY, oauthToken);
     setToken(oauthToken);
     const response = await api.get("/auth/me");
@@ -64,6 +68,7 @@ export function AuthProvider({ children }) {
 
   const logout = () => {
     localStorage.removeItem(TOKEN_KEY);
+    setIsNewSignup(false);
     setToken(null);
     setUser(null);
   };
@@ -74,6 +79,7 @@ export function AuthProvider({ children }) {
         user,
         token,
         loading,
+        isNewSignup,
         isAuthenticated: Boolean(user),
         register,
         login,

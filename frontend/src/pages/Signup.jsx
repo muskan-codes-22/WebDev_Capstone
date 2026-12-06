@@ -43,7 +43,7 @@ export default function Signup() {
     try {
       setSubmitting(true);
       const user = await register(formData);
-      navigate(getDashboardPath(user.role));
+      navigate(getDashboardPath(user.role), { state: { isNewUser: true } });
     } catch (err) {
       if (!err.response) {
         setError(

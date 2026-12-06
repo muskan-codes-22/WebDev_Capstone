@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { CheckCircle2, Layers, Ticket } from "lucide-react";
 import EmptyState from "../components/EmptyState";
 import SkeletonCard from "../components/SkeletonCard";
@@ -8,7 +8,9 @@ import { fetchMyBookings } from "../services/bookingService";
 import { formatEventDate } from "../services/eventService";
 
 export default function UserDashboard() {
-  const { user } = useAuth();
+  const { user, isNewSignup } = useAuth();
+  const location = useLocation();
+  const isNewUser = Boolean(location.state?.isNewUser || isNewSignup);
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -42,8 +44,16 @@ export default function UserDashboard() {
     <div className="container">
       <div className="page-head-row">
         <div>
-          <h1>Welcome back, {user?.name}</h1>
-          <p className="muted-text">{user?.email}</p>
+          <h1>
+            {isNewUser
+              ? `Welcome to EventEase, ${user?.name}!`
+              : `Welcome back, ${user?.name}`}
+          </h1>
+          <p className="muted-text">
+            {isNewUser
+              ? "Your account is ready — explore upcoming events and book your first ticket."
+              : user?.email}
+          </p>
         </div>
         <div className="dashboard-head-actions">
           <Link to="/events" className="btn btn-primary btn-sm">

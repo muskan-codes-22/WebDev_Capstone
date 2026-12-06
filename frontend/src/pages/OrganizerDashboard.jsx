@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   Calendar,
   CalendarClock,
@@ -24,7 +24,9 @@ import {
 const AnalyticsCharts = lazy(() => import("../components/AnalyticsCharts"));
 
 export default function OrganizerDashboard() {
-  const { user } = useAuth();
+  const { user, isNewSignup } = useAuth();
+  const location = useLocation();
+  const isNewUser = Boolean(location.state?.isNewUser || isNewSignup);
   const [events, setEvents] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
@@ -105,8 +107,16 @@ export default function OrganizerDashboard() {
   return (
     <DashboardLayout
       role="organizer"
-      title={`Welcome, ${user?.name}`}
-      subtitle="Track ticket sales, revenue, and manage your upcoming events."
+      title={
+        isNewUser
+          ? `Welcome to EventEase, ${user?.name}!`
+          : `Welcome back, ${user?.name}`
+      }
+      subtitle={
+        isNewUser
+          ? "Your organizer studio is ready — create your first event and track ticket sales live."
+          : "Track ticket sales, revenue, and manage your upcoming events."
+      }
       actions={
         <Link to="/organizer/create-event" className="btn btn-primary btn-sm">
           <Plus size={16} aria-hidden="true" /> Create event
