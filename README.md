@@ -5,9 +5,10 @@ EventEase is a full-stack MERN (MongoDB, Express.js, React.js, Node.js) event di
 ---
 
 ## Live Deployment Links
-- **Frontend (Planned / Pending Deployment):** Vercel (`frontend/vercel.json` configured for React SPA routing) — *Not yet deployed live; runs locally at `http://localhost:5173`*
-- **Backend + Socket.IO (Planned / Pending Deployment):** Persistent Node host required (e.g., Render / Railway — **not** serverless) — *Runs locally at `http://localhost:5000`*
-- **Database:** MongoDB local (`mongodb://localhost:27017/eventease`) / MongoDB Atlas
+- **Frontend (Vercel):** [https://web-dev-capstone-self.vercel.app](https://web-dev-capstone-self.vercel.app)
+- **Backend + Socket.IO (Render):** [https://eventease-backend-arfz.onrender.com](https://eventease-backend-arfz.onrender.com)
+- **Health Check:** [https://eventease-backend-arfz.onrender.com/api/health](https://eventease-backend-arfz.onrender.com/api/health)
+- **Database:** MongoDB Atlas (`eventease` database)
 
 ---
 

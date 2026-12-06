@@ -18,6 +18,7 @@ const wishlistRoutes = require("./routes/wishlistRoutes");
 dotenv.config();
 
 const app = express();
+app.set("trust proxy", 1);
 
 // Create a raw HTTP server so Express and Socket.IO can share the same port
 const httpServer = http.createServer(app);
